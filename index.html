@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aetheris | Ultra-Luxury Travel Experiences</title>
+    <meta name="description" content="Aetheris curates bespoke, ultra-luxury travel experiences for the discerning traveler. Explore the world's most hidden sanctuaries in full color.">
+    
+    <!-- OpenGraph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://aetheris-luxury.com/">
+    <meta property="og:title" content="Aetheris | Ultra-Luxury Travel Experiences">
+    <meta property="og:description" content="Redefining the horizon of travel. Bespoke, ultra-luxury sanctuaries for the modern nomad.">
+    <meta property="og:image" content="https://aetheris-luxury.com/assets/img/og-image.jpg">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://aetheris-luxury.com/">
+    <meta property="twitter:title" content="Aetheris | Ultra-Luxury Travel Experiences">
+    <meta property="twitter:description" content="Redefining the horizon of travel. Bespoke, ultra-luxury sanctuaries for the modern nomad.">
+    <meta property="twitter:image" content="https://aetheris-luxury.com/assets/img/og-image.jpg">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22 fill=%22%23C5A059%22>A</text></svg>">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'aether-dark': '#080808',
+                        'aether-gold': '#C5A059',
+                        'aether-beige': '#FDFCFB',
+                    },
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="assets/css/styles.css">
+    
+    <!-- Core Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.158.0/three.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.27/bundled/lenis.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/Draggable.min.js" defer></script>
+</head>
+<body class="bg-aether-dark text-aether-beige selection:bg-aether-gold selection:text-white overflow-x-hidden">
+
+    <!-- Custom Cursor -->
+    <div class="custom-cursor hidden md:block"></div>
+
+    <!-- Preloader -->
+    <div id="loader" class="fixed inset-0 z-[100] bg-aether-dark flex items-center justify-center">
+        <div class="overflow-hidden">
+            <h1 class="text-4xl font-serif italic text-aether-gold reveal-text">Aetheris</h1>
+        </div>
+    </div>
+
+    <!-- Navigation (Centered Menu - No Button) -->
+    <nav id="navbar" class="fixed top-0 left-0 w-full z-50 px-8 py-6 flex justify-between items-center transition-all duration-500">
+        <a href="index.html" class="text-2xl font-serif italic tracking-wider text-aether-gold magnetic" aria-label="Aetheris Home">A.</a>
+        
+        <!-- Centered Nav Links -->
+        <div class="hidden md:flex absolute left-1/2 -translate-x-1/2 space-x-12 items-center">
+            <a href="destinations.html" class="nav-link text-[10px] uppercase tracking-[0.3em] hover:text-aether-gold transition-colors magnetic">Destinations</a>
+            <a href="experiences.html" class="nav-link text-[10px] uppercase tracking-[0.3em] hover:text-aether-gold transition-colors magnetic">Experiences</a>
+            <a href="about.html" class="nav-link text-[10px] uppercase tracking-[0.3em] hover:text-aether-gold transition-colors magnetic">About</a>
+            <a href="contact.html" class="nav-link text-[10px] uppercase tracking-[0.3em] hover:text-aether-gold transition-colors magnetic">Contact</a>
+        </div>
+
+        <button class="md:hidden flex flex-col space-y-1.5 focus:outline-none magnetic ml-auto" id="menu-toggle" aria-label="Open navigation menu">
+            <span class="w-8 h-0.5 bg-aether-gold"></span>
+            <span class="w-8 h-0.5 bg-aether-gold"></span>
+        </button>
+    </nav>
+
+    <div id="mobile-menu" class="fixed inset-0 z-[60] bg-[#080808] bg-opacity-100 flex flex-col items-center pt-16 opacity-0 pointer-events-none transition-all duration-500 overflow-y-auto">
+        <button id="close-menu" class="absolute top-10 right-10 text-aether-gold text-4xl font-light" aria-label="Close menu">&times;</button>
+        <div id="mobile-links" class="flex flex-col items-center space-y-6">
+            <a href="index.html" class="text-4xl font-serif italic text-aether-gold">Home</a>
+            <a href="destinations.html" class="text-4xl font-serif text-white hover:text-aether-gold transition-all duration-300">Destinations</a>
+            <a href="experiences.html" class="text-4xl font-serif text-white hover:text-aether-gold transition-all duration-300">Experiences</a>
+            <a href="about.html" class="text-4xl font-serif text-white hover:text-aether-gold transition-all duration-300">About</a>
+            <a href="contact.html" class="text-sm uppercase tracking-[0.5em] text-white border border-white/40 px-16 py-5 mt-10 hover:bg-white hover:text-aether-dark transition-all duration-300">Contact</a>
+        </div>
+    </div>
+
+    <main data-scroll-container>
+        
+        <!-- Hero Section -->
+        <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden">
+            <div id="hero-canvas" class="absolute inset-0 pointer-events-none opacity-40"></div>
+            <div class="absolute inset-0 z-0">
+                <img src="assets/img/hero.png" alt="Futuristic luxury glass villa at twilight" class="w-full h-full object-cover" fetchpriority="high">
+                <div class="absolute inset-0 bg-gradient-to-b from-aether-dark/50 via-transparent to-aether-dark"></div>
+            </div>
+            <div class="relative z-10 text-center px-6">
+                <div class="overflow-hidden mb-4">
+                    <span class="block text-xs uppercase tracking-[0.5em] text-aether-gold hero-reveal-1">Redefining the Horizon</span>
+                </div>
+                <h1 class="text-6xl md:text-9xl font-serif italic mb-8 overflow-hidden">
+                    <span class="block hero-reveal-2">Pure Escape.</span>
+                </h1>
+                <p class="max-w-xl mx-auto text-sm md:text-lg opacity-80 font-light leading-relaxed hero-reveal-3">
+                    Discover a world where vibrant luxury meets the untamed wilderness in perfect harmony.
+                </p>
+                <div class="mt-12 overflow-hidden">
+                    <a href="#destinations-pin" class="hero-reveal-4 inline-block border border-aether-gold/30 px-10 py-4 hover:bg-aether-gold hover:text-aether-dark transition-all uppercase text-xs tracking-[0.3em] magnetic">
+                        Explore Destinations
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- The Collection (Pinned Horizontal List - Standardized 8 Cards) -->
+        <section id="destinations-pin" class="bg-aether-beige text-aether-dark overflow-hidden">
+            <div class="pin-wrapper flex h-screen items-center">
+                <div class="px-20 min-w-[45vw] text-mask">
+                    <span class="text-xs uppercase tracking-widest opacity-50 block mb-4">The Collection</span>
+                    <h2 class="text-7xl md:text-9xl font-serif italic mb-8 uppercase tracking-tighter">Global <br>Gems</h2>
+                    <a href="destinations.html" class="text-xs uppercase tracking-widest border-b border-aether-dark pb-1 magnetic">View All Sanctuaries</a>
+                </div>
+                <div class="flex space-x-20 px-20 flex-nowrap items-center">
+                    <!-- Cards -->
+                    <div class="w-[600px] md:w-[850px] flex-shrink-0 card-3d group cursor-pointer">
+                        <div class="overflow-hidden aspect-video mb-8 shadow-2xl rounded-sm">
+                            <img src="assets/img/dest-1.png" alt="St. Moritz" class="w-full h-full object-cover transition-all duration-700 group-hover:scale-110">
+                        </div>
+                        <h3 class="text-4xl font-serif italic mb-2">St. Moritz</h3>
+                        <p class="text-xs uppercase tracking-widest opacity-50">Swiss Alps, Switzerland</p>
+                    </div>
+                    <div class="w-[600px] md:w-[850px] flex-shrink-0 card-3d group cursor-pointer">
+                        <div class="overflow-hidden aspect-video mb-8 shadow-2xl rounded-sm">
+                            <img src="assets/img/dest-2.png" alt="Arashiyama" class="w-full h-full object-cover transition-all duration-700 group-hover:scale-110">
+                        </div>
+                        <h3 class="text-4xl font-serif italic mb-2">Arashiyama</h3>
+                        <p class="text-xs uppercase tracking-widest opacity-50">Kyoto, Japan</p>
+                    </div>
+                    <div class="w-[600px] md:w-[850px] flex-shrink-0 card-3d group cursor-pointer">
+                        <div class="overflow-hidden aspect-video mb-8 shadow-2xl rounded-sm">
+                            <img src="assets/img/dest-4.png" alt="Serengeti" class="w-full h-full object-cover transition-all duration-700 group-hover:scale-110">
+                        </div>
+                        <h3 class="text-4xl font-serif italic mb-2">Serengeti</h3>
+                        <p class="text-xs uppercase tracking-widest opacity-50">Tanzania, Africa</p>
+                    </div>
+                    <div class="w-[600px] md:w-[850px] flex-shrink-0 card-3d group cursor-pointer">
+                        <div class="overflow-hidden aspect-video mb-8 shadow-2xl rounded-sm">
+                            <img src="assets/img/dest-3.png" alt="Diamond Beach" class="w-full h-full object-cover transition-all duration-700 group-hover:scale-110">
+                        </div>
+                        <h3 class="text-4xl font-serif italic mb-2">Diamond Beach</h3>
+                        <p class="text-xs uppercase tracking-widest opacity-50">Iceland</p>
+                    </div>
+                    <div class="w-[600px] md:w-[850px] flex-shrink-0 card-3d group cursor-pointer">
+                        <div class="overflow-hidden aspect-video mb-8 shadow-2xl rounded-sm">
+                            <img src="assets/img/dest-5.png" alt="Santorini" class="w-full h-full object-cover transition-all duration-700 group-hover:scale-110">
+                        </div>
+                        <h3 class="text-4xl font-serif italic mb-2">Santorini</h3>
+                        <p class="text-xs uppercase tracking-widest opacity-50">Cyclades, Greece</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Unforgettable Moments (RESTORED BEAUTIFUL SLIDER) -->
+        <section id="moments-slider" class="bg-aether-beige text-aether-dark py-48 relative overflow-hidden">
+            <div class="px-8 max-w-7xl mx-auto mb-24 flex flex-col md:flex-row justify-between items-end gap-12">
+                <div class="text-mask">
+                    <span class="text-xs uppercase tracking-[0.4em] opacity-40 mb-4 block">Our Stories</span>
+                    <h2 class="text-6xl md:text-8xl font-serif">Unforgettable <br><span class="italic text-aether-gold">Moments</span></h2>
+                </div>
+                <div class="flex space-x-6 mb-4">
+                    <button id="slider-prev" class="w-16 h-16 rounded-full border border-black/10 flex items-center justify-center hover:bg-black hover:text-white transition-all magnetic">←</button>
+                    <button id="slider-next" class="w-16 h-16 rounded-full border border-black/10 flex items-center justify-center hover:bg-black hover:text-white transition-all magnetic">→</button>
+                </div>
+            </div>
+
+            <div class="slider-container cursor-grab active:cursor-grabbing">
+                <div class="slider-wrapper flex space-x-12 px-8 md:px-[10vw]">
+                    <!-- Slider Cards with uniform aspect ratios -->
+                    <div class="w-[300px] md:w-[500px] flex-shrink-0">
+                        <div class="overflow-hidden aspect-[4/5] rounded-3xl mb-6 shadow-xl card-3d">
+                            <img src="assets/img/dest-1.png" alt="The Great Silence" class="w-full h-full object-cover">
+                        </div>
+                        <h4 class="text-xl font-serif italic">The Great Silence</h4>
+                        <p class="text-[10px] uppercase tracking-widest opacity-40">Swiss Alps / Alpine Peaks</p>
+                    </div>
+                    <div class="w-[300px] md:w-[500px] flex-shrink-0">
+                        <div class="overflow-hidden aspect-[4/5] rounded-3xl mb-6 shadow-xl card-3d">
+                            <img src="assets/img/dest-2.png" alt="Zen Discovery" class="w-full h-full object-cover">
+                        </div>
+                        <h4 class="text-xl font-serif italic">Zen Discovery</h4>
+                        <p class="text-[10px] uppercase tracking-widest opacity-40">Kyoto / Sacred Arashiyama</p>
+                    </div>
+                    <div class="w-[300px] md:w-[500px] flex-shrink-0">
+                        <div class="overflow-hidden aspect-[4/5] rounded-3xl mb-6 shadow-xl card-3d">
+                            <img src="assets/img/dest-4.png" alt="Wild Luxury" class="w-full h-full object-cover">
+                        </div>
+                        <h4 class="text-xl font-serif italic">Wild Luxury</h4>
+                        <p class="text-[10px] uppercase tracking-widest opacity-40">Serengeti / Safari Nights</p>
+                    </div>
+                    <div class="w-[300px] md:w-[500px] flex-shrink-0">
+                        <div class="overflow-hidden aspect-[4/5] rounded-3xl mb-6 shadow-xl card-3d">
+                            <img src="assets/img/dest-5.png" alt="Aegean Dreams" class="w-full h-full object-cover">
+                        </div>
+                        <h4 class="text-xl font-serif italic">Aegean Dreams</h4>
+                        <p class="text-[10px] uppercase tracking-widest opacity-40">Santorini / Cliffside Blues</p>
+                    </div>
+                    <div class="w-[300px] md:w-[500px] flex-shrink-0">
+                        <div class="overflow-hidden aspect-[4/5] rounded-3xl mb-6 shadow-xl card-3d">
+                            <img src="assets/img/hero.png" alt="Glass Sanctuary" class="w-full h-full object-cover">
+                        </div>
+                        <h4 class="text-xl font-serif italic">Glass Sanctuary</h4>
+                        <p class="text-[10px] uppercase tracking-widest opacity-40">Norway / Northern Lights</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="max-w-7xl mx-auto px-8 mt-24">
+                <div class="h-[2px] bg-black/10 w-full relative">
+                    <div id="slider-progress" class="absolute top-0 left-0 h-full bg-aether-gold w-0"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Signature Journeys (FILLED BENTO GRID) -->
+        <section id="signature-journeys" class="py-32 px-8 bg-aether-dark border-t border-white/5">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center mb-24 text-mask">
+                    <span class="text-xs uppercase tracking-[0.4em] text-aether-gold mb-4 block">Bespoke Adventures</span>
+                    <h2 class="text-6xl md:text-8xl font-serif leading-tight">Escape into the <br><span class="italic text-aether-gold">Extraordinary</span></h2>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+                    <!-- Large Vertical Anchor -->
+                    <div class="lg:col-span-5 relative group overflow-hidden h-[800px] rounded-3xl flex items-end p-12 card-3d">
+                        <img src="assets/img/dest-3.png" alt="Untamed Beauty" class="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110" loading="lazy">
+                        <div class="absolute inset-0 bg-gradient-to-t from-aether-dark via-transparent to-transparent opacity-90"></div>
+                        <div class="relative z-10 w-full">
+                            <span class="text-[10px] uppercase tracking-[0.3em] text-aether-gold mb-2 block">Premium Experience</span>
+                            <h3 class="text-5xl font-serif italic leading-tight mb-8">The Untamed <br>Beauty of Bromo.</h3>
+                            <div class="flex justify-between items-center border-t border-white/20 pt-8">
+                                <div>
+                                    <p class="text-[10px] opacity-50 uppercase tracking-widest mb-1">Starting from</p>
+                                    <p class="text-2xl font-serif italic text-aether-gold">$2,499</p>
+                                </div>
+                                <a href="contact.html" class="px-8 py-3 bg-white text-aether-dark text-[10px] uppercase font-bold tracking-widest hover:bg-aether-gold transition-colors magnetic">Book Now</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Bento Grid (4 Cards) -->
+                    <div class="lg:col-span-7 grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
+                        <div class="reveal-image group cursor-pointer">
+                            <div class="overflow-hidden aspect-video mb-6 rounded-2xl relative">
+                                <img src="assets/img/dest-4.png" alt="Sunrise Explorer" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110">
+                                <div class="absolute top-4 right-4 bg-aether-dark/80 backdrop-blur-md px-4 py-1.5 rounded-full text-[10px] tracking-widest text-aether-gold border border-white/10">$390</div>
+                            </div>
+                            <h4 class="text-xl font-serif italic mb-2 text-aether-gold">Sunrise Explorer</h4>
+                            <p class="text-xs opacity-50 mb-6 font-sans font-light leading-relaxed">Experience the iconic sunrise with a smooth, private guided tour and champagne breakfast.</p>
+                            <a href="contact.html" class="text-[10px] uppercase tracking-[0.2em] border-b border-aether-gold pb-1 hover:text-white transition-colors magnetic">Concierge Details</a>
+                        </div>
+                        <div class="reveal-image group cursor-pointer">
+                            <div class="overflow-hidden aspect-video mb-6 rounded-2xl relative">
+                                <img src="assets/img/dest-1.png" alt="Adventure Trail" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110">
+                                <div class="absolute top-4 right-4 bg-aether-dark/80 backdrop-blur-md px-4 py-1.5 rounded-full text-[10px] tracking-widest text-aether-gold border border-white/10">$690</div>
+                            </div>
+                            <h4 class="text-xl font-serif italic mb-2 text-aether-gold">Volcanic Trail</h4>
+                            <p class="text-xs opacity-50 mb-6 font-sans font-light leading-relaxed">Go deeper into crater hikes with off-road exploration and secret sanctuary access.</p>
+                            <a href="contact.html" class="text-[10px] uppercase tracking-[0.2em] border-b border-aether-gold pb-1 hover:text-white transition-colors magnetic">Concierge Details</a>
+                        </div>
+                        <div class="reveal-image group cursor-pointer">
+                            <div class="overflow-hidden aspect-video mb-6 rounded-2xl relative">
+                                <img src="assets/img/dest-2.png" alt="Zen Retreat" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110">
+                                <div class="absolute top-4 right-4 bg-aether-dark/80 backdrop-blur-md px-4 py-1.5 rounded-full text-[10px] tracking-widest text-aether-gold border border-white/10">$1,200</div>
+                            </div>
+                            <h4 class="text-xl font-serif italic mb-2 text-aether-gold">Sacred Retreat</h4>
+                            <p class="text-xs opacity-50 mb-6 font-sans font-light leading-relaxed">Private meditation and traditional tea ceremonies in the heart of the bamboo forest.</p>
+                            <a href="contact.html" class="text-[10px] uppercase tracking-[0.2em] border-b border-aether-gold pb-1 hover:text-white transition-colors magnetic">Concierge Details</a>
+                        </div>
+                        <div class="reveal-image group cursor-pointer">
+                            <div class="overflow-hidden aspect-video mb-6 rounded-2xl relative">
+                                <img src="assets/img/dest-5.png" alt="Aegean Nights" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110">
+                                <div class="absolute top-4 right-4 bg-aether-dark/80 backdrop-blur-md px-4 py-1.5 rounded-full text-[10px] tracking-widest text-aether-gold border border-white/10">$850</div>
+                            </div>
+                            <h4 class="text-xl font-serif italic mb-2 text-aether-gold">Aegean Nights</h4>
+                            <p class="text-xs opacity-50 mb-6 font-sans font-light leading-relaxed">Celestial navigation and private yacht dining under the Santorini moon.</p>
+                            <a href="contact.html" class="text-[10px] uppercase tracking-[0.2em] border-b border-aether-gold pb-1 hover:text-white transition-colors magnetic">Concierge Details</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cinematic Footer (Normalized Size) -->
+        <footer id="main-footer" class="relative py-32 px-8 overflow-hidden bg-aether-dark">
+            <!-- Footer Reveal Background -->
+            <div class="absolute inset-0 z-0">
+                <img src="assets/img/hero.png" alt="Cinematic footer vista" class="w-full h-full object-cover opacity-20 transform scale-125 footer-bg" loading="lazy">
+                <div class="absolute inset-0 bg-gradient-to-t from-aether-dark via-transparent to-aether-dark"></div>
+            </div>
+
+            <div class="relative z-10 max-w-7xl mx-auto">
+                <div class="flex flex-col md:flex-row justify-between items-end gap-12 border-b border-white/10 pb-20">
+                    <div class="max-w-xl">
+                        <h2 class="text-6xl md:text-8xl font-serif italic text-aether-gold footer-reveal-title mb-8">Aetheris</h2>
+                        <p class="text-xs uppercase tracking-[0.5em] opacity-40">Your story starts here.</p>
+                    </div>
+                    
+                    <div class="glass-card p-10 bg-white/5 backdrop-blur-3xl rounded-3xl border border-white/10 flex flex-wrap gap-12">
+                        <div class="text-mask">
+                            <h4 class="text-[10px] uppercase tracking-widest mb-6 text-aether-gold/50">Navigate</h4>
+                            <div class="flex flex-col space-y-3 text-sm font-sans">
+                                <a href="destinations.html" class="hover:text-aether-gold transition-colors">Destinations</a>
+                                <a href="experiences.html" class="hover:text-aether-gold transition-colors">Experiences</a>
+                                <a href="about.html" class="hover:text-aether-gold transition-colors">About</a>
+                            </div>
+                        </div>
+                        <div class="text-mask">
+                            <h4 class="text-[10px] uppercase tracking-widest mb-6 text-aether-gold/50">Contact</h4>
+                            <div class="flex flex-col space-y-3 text-sm font-sans">
+                                <p>hello@aetheris.com</p>
+                                <p>Tours — Zurich — Kyoto</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-20 pt-8 flex flex-col md:flex-row justify-between items-center opacity-30 text-[10px] uppercase tracking-[0.3em]">
+                    <p>&copy; 2026 Aetheris Collective. Platinum Edition.</p>
+                    <div class="flex space-x-12 mt-4 md:mt-0">
+                        <a href="#" class="hover:text-white transition-colors">Instagram</a>
+                        <a href="#" class="hover:text-white transition-colors">Journal</a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+    </main>
+
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

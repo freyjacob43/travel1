@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Aetheris</title>
+    <meta name="description" content="Discover the philosophy of Aetheris. Met the architects of silence and the curators of the world's most invisible luxury experiences.">
+
+    <!-- OpenGraph -->
+    <meta property="og:title" content="About Us | Aetheris">
+    <meta property="og:description" content="The architects of silence and curators of invisible luxury.">
+    <meta property="og:image" content="https://aetheris-luxury.com/assets/img/og-image.jpg">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22 fill=%22%23C5A059%22>A</text></svg>">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'aether-dark': '#080808',
+                        'aether-gold': '#C5A059',
+                        'aether-beige': '#FDFCFB',
+                    },
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.27/bundled/lenis.min.js" defer></script>
+</head>
+<body class="bg-aether-dark text-aether-beige selection:bg-aether-gold selection:text-white overflow-x-hidden transition-colors duration-1000" id="about-body">
+
+    <div class="custom-cursor hidden md:block"></div>
+
+    <nav id="navbar" class="fixed top-0 left-0 w-full z-50 px-8 py-6 flex justify-between items-center transition-all duration-500">
+        <a href="index.html" class="text-2xl font-serif italic italic tracking-wider text-aether-gold magnetic" aria-label="Aetheris Home">A.</a>
+        
+        <!-- Centered Nav Links -->
+        <div class="hidden md:flex absolute left-1/2 -translate-x-1/2 space-x-12 items-center">
+            <a href="destinations.html" class="nav-link text-[10px] uppercase tracking-[0.3em] hover:text-aether-gold transition-colors magnetic">Destinations</a>
+            <a href="experiences.html" class="nav-link text-[10px] uppercase tracking-[0.3em] hover:text-aether-gold transition-colors magnetic">Experiences</a>
+            <a href="about.html" class="nav-link text-[10px] uppercase tracking-[0.3em] hover:text-aether-gold transition-colors magnetic">About</a>
+            <a href="contact.html" class="nav-link text-[10px] uppercase tracking-[0.3em] hover:text-aether-gold transition-colors magnetic">Contact</a>
+        </div>
+
+        <button class="md:hidden flex flex-col space-y-1.5 focus:outline-none magnetic ml-auto" id="menu-toggle" aria-label="Open navigation menu">
+            <span class="w-8 h-0.5 bg-aether-gold"></span>
+            <span class="w-8 h-0.5 bg-aether-gold"></span>
+        </button>
+    </nav>
+
+    <div id="mobile-menu" class="fixed inset-0 z-[60] bg-[#080808] bg-opacity-100 flex flex-col items-center pt-16 opacity-0 pointer-events-none transition-all duration-500 overflow-y-auto">
+        <button id="close-menu" class="absolute top-10 right-10 text-aether-gold text-4xl font-light" aria-label="Close menu">&times;</button>
+        <div id="mobile-links" class="flex flex-col items-center space-y-6">
+            <a href="index.html" class="text-4xl font-serif text-white hover:text-aether-gold transition-all duration-300">Home</a>
+            <a href="destinations.html" class="text-4xl font-serif text-white hover:text-aether-gold transition-all duration-300">Destinations</a>
+            <a href="experiences.html" class="text-4xl font-serif text-white hover:text-aether-gold transition-all duration-300">Experiences</a>
+            <a href="about.html" class="text-4xl font-serif italic text-aether-gold">About</a>
+            <a href="contact.html" class="text-sm uppercase tracking-[0.5em] text-white border border-white/40 px-16 py-5 mt-10 hover:bg-white hover:text-aether-dark transition-all duration-300">Contact</a>
+        </div>
+    </div>
+
+    <main>
+        <!-- Section 1: The Philosophy Hero -->
+        <section class="min-h-screen flex items-center px-8 pt-32 pb-20 max-w-7xl mx-auto grid md:grid-cols-2 gap-32">
+            <div class="reveal-text">
+                <span class="text-xs uppercase tracking-[0.4em] text-aether-gold mb-6 block font-sans">Our Origins</span>
+                <h1 class="text-5xl md:text-[10rem] font-serif italic leading-none mb-12">The <br>Art of <br>Silence.</h1>
+                <p class="text-xl opacity-60 font-light font-sans max-w-md leading-relaxed">
+                    Aetheris was born from a simple observation: the loudest luxury is often the shallowest. We curate the quiet, the deep, and the invisible.
+                </p>
+            </div>
+            <div class="relative h-[50vh] md:h-[80vh] overflow-hidden rounded-3xl card-3d">
+                <img src="assets/img/dest-5.png" alt="Aetheris Heritage and curatorial roots" class="w-full h-full object-cover" fetchpriority="high">
+            </div>
+        </section>
+
+        <!-- Section 2: Narrative Scroll (Theme Shift Section) -->
+        <section class="py-60 px-8 bg-aether-beige text-aether-dark" id="philosophy-scroll">
+            <div class="max-w-7xl mx-auto">
+                <div class="grid md:grid-cols-2 gap-32 items-center">
+                    <div class="space-y-20">
+                        <article class="reveal-text">
+                            <h2 class="text-5xl font-serif italic mb-8">Architects of Time.</h2>
+                            <p class="text-lg opacity-80 leading-relaxed font-sans font-light">
+                                We do not just book travel; we engineer time. Every itinerary is a composition of moments, paced specifically to allow the soul to breathe and the mind to wander.
+                            </p>
+                        </article>
+                        <article class="reveal-text">
+                            <h2 class="text-5xl font-serif italic mb-8">Invisible Luxury.</h2>
+                            <p class="text-lg opacity-80 leading-relaxed font-sans font-light">
+                                True rarity is found in the ability to disappear. To experience the world without leaving a footprint, and to return with nothing but memories that cannot be bought.
+                            </p>
+                        </article>
+                        <article class="reveal-text">
+                            <h2 class="text-5xl font-serif italic mb-8">Nomadic Heart.</h2>
+                            <p class="text-lg opacity-80 leading-relaxed font-sans font-light">
+                                Our collective of curators spans the globe, from the high desert of the Atacama to the hidden temples of Kyoto. We are nomads of refined discovery.
+                            </p>
+                        </article>
+                    </div>
+                    <div class="sticky top-1/4 h-[70vh] rounded-[4rem] overflow-hidden shadow-2xl card-3d">
+                        <img src="assets/img/dest-2.png" alt="Curated moments" class="w-full h-full object-cover">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: The Curators (Vibrant Color Grid) -->
+        <section class="py-32 px-8 bg-aether-dark">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center mb-24">
+                    <h2 class="text-4xl font-serif italic text-aether-gold text-mask">The Curators</h2>
+                </div>
+                <!-- Infinite Marquee Curator Walk -->
+                <div class="curator-marquee-wrapper overflow-hidden relative cursor-grab active:cursor-grabbing py-12">
+                    <div class="curator-marquee-content flex space-x-12 min-w-max" id="curator-marquee">
+                        <!-- Curator 1 -->
+                        <div class="curator-card w-[300px] md:w-[400px] flex-shrink-0 space-y-6 group">
+                            <div class="aspect-[3/4] overflow-hidden rounded-2xl relative">
+                                <img src="assets/img/dest-1.png" alt="Elena V." class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110">
+                            </div>
+                            <div>
+                                <h4 class="text-2xl font-serif italic mb-2">Elena V.</h4>
+                                <p class="text-[10px] uppercase tracking-widest opacity-40">Alpine Specialist</p>
+                            </div>
+                        </div>
+                        <!-- Curator 2 -->
+                        <div class="curator-card w-[300px] md:w-[400px] flex-shrink-0 space-y-6 group mt-12">
+                            <div class="aspect-[3/4] overflow-hidden rounded-2xl relative">
+                                <img src="assets/img/dest-2.png" alt="Kenji S." class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110">
+                            </div>
+                            <div>
+                                <h4 class="text-2xl font-serif italic mb-2">Kenji S.</h4>
+                                <p class="text-[10px] uppercase tracking-widest opacity-40">Spirit & Garden Architect</p>
+                            </div>
+                        </div>
+                        <!-- Curator 3 -->
+                        <div class="curator-card w-[300px] md:w-[400px] flex-shrink-0 space-y-6 group">
+                            <div class="aspect-[3/4] overflow-hidden rounded-2xl relative">
+                                <img src="assets/img/hero.png" alt="Sofia L." class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110">
+                            </div>
+                            <div>
+                                <h4 class="text-2xl font-serif italic mb-2">Sofia L.</h4>
+                                <p class="text-[10px] uppercase tracking-widest opacity-40">Coastal Expeditions</p>
+                            </div>
+                        </div>
+                        <!-- Curator 4 -->
+                        <div class="curator-card w-[300px] md:w-[400px] flex-shrink-0 space-y-6 group mt-12">
+                            <div class="aspect-[3/4] overflow-hidden rounded-2xl relative">
+                                <img src="assets/img/dest-4.png" alt="Marcus D." class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110">
+                            </div>
+                            <div>
+                                <h4 class="text-2xl font-serif italic mb-2">Marcus D.</h4>
+                                <p class="text-[10px] uppercase tracking-widest opacity-40">Frontier Curation</p>
+                            </div>
+                        </div>
+                        <!-- Curator 5 -->
+                        <div class="curator-card w-[300px] md:w-[400px] flex-shrink-0 space-y-6 group">
+                            <div class="aspect-[3/4] overflow-hidden rounded-2xl relative">
+                                <img src="assets/img/dest-5.png" alt="Vanessa R." class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110">
+                            </div>
+                            <div>
+                                <h4 class="text-2xl font-serif italic mb-2">Vanessa R.</h4>
+                                <p class="text-[10px] uppercase tracking-widest opacity-40">Heritage Specialist</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="py-40 px-8 text-center bg-aether-beige text-aether-dark">
+            <h2 class="text-6xl md:text-9xl font-serif italic mb-12 reveal-text">Join the <br>Collective.</h2>
+            <a href="contact.html" class="inline-block bg-aether-dark text-aether-beige px-16 py-6 uppercase text-[10px] tracking-widest font-bold hover:bg-aether-gold transition-all magnetic">Request Invitation</a>
+        </section>
+    </main>
+
+    <footer class="py-20 px-8 bg-aether-dark text-aether-beige border-t border-white/5 font-sans">
+        <div class="max-w-7xl mx-auto text-center opacity-30 text-[10px] uppercase tracking-widest">
+            <p>&copy; 2026 Aetheris Collective. All rights reserved.</p>
+        </div>
+    </footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/Draggable.min.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script>
+        // Specific About Page Background Transition
+        gsap.to('#about-body', {
+            scrollTrigger: {
+                trigger: '#philosophy-scroll',
+                start: 'top 50%',
+                end: 'bottom 50%',
+                scrub: true
+            },
+            backgroundColor: '#FDFCFB',
+            color: '#080808'
+        });
+    </script>
+</body>
+</html>

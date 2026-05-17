@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Experiences | Aetheris</title>
+    <meta name="description" content="A sensory journey through the world's most refined travel experiences. From the silence of the peaks to the ritual of the garden.">
+
+    <!-- OpenGraph -->
+    <meta property="og:title" content="Experiences | Aetheris">
+    <meta property="og:description" content="A sensory journey through the world's most refined bespoke adventures.">
+    <meta property="og:image" content="https://aetheris-luxury.com/assets/img/og-image.jpg">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w2.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22 fill=%22%23C5A059%22>A</text></svg>">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'aether-dark': '#080808',
+                        'aether-gold': '#C5A059',
+                        'aether-beige': '#FDFCFB',
+                    },
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.27/bundled/lenis.min.js" defer></script>
+</head>
+<body class="bg-aether-dark text-aether-beige selection:bg-aether-gold selection:text-white overflow-x-hidden">
+
+    <div class="custom-cursor hidden md:block"></div>
+
+    <nav id="navbar" class="fixed top-0 left-0 w-full z-50 px-8 py-6 flex justify-between items-center transition-all duration-500">
+        <a href="index.html" class="text-2xl font-serif italic tracking-wider text-aether-gold magnetic" aria-label="Aetheris Home">A.</a>
+        
+        <!-- Centered Nav Links -->
+        <div class="hidden md:flex absolute left-1/2 -translate-x-1/2 space-x-12 items-center">
+            <a href="destinations.html" class="nav-link text-[10px] uppercase tracking-[0.3em] hover:text-aether-gold transition-colors magnetic">Destinations</a>
+            <a href="experiences.html" class="nav-link text-[10px] uppercase tracking-[0.3em] hover:text-aether-gold transition-colors magnetic">Experiences</a>
+            <a href="about.html" class="nav-link text-[10px] uppercase tracking-[0.3em] hover:text-aether-gold transition-colors magnetic">About</a>
+            <a href="contact.html" class="nav-link text-[10px] uppercase tracking-[0.3em] hover:text-aether-gold transition-colors magnetic">Contact</a>
+        </div>
+
+        <button class="md:hidden flex flex-col space-y-1.5 focus:outline-none magnetic ml-auto" id="menu-toggle" aria-label="Open navigation menu">
+            <span class="w-8 h-0.5 bg-aether-gold"></span>
+            <span class="w-8 h-0.5 bg-aether-gold"></span>
+        </button>
+    </nav>
+
+    <div id="mobile-menu" class="fixed inset-0 z-[60] bg-[#080808] bg-opacity-100 flex flex-col items-center pt-16 opacity-0 pointer-events-none transition-all duration-500 overflow-y-auto">
+        <button id="close-menu" class="absolute top-10 right-10 text-aether-gold text-4xl font-light" aria-label="Close menu">&times;</button>
+        <div id="mobile-links" class="flex flex-col items-center space-y-6">
+            <a href="index.html" class="text-4xl font-serif text-white hover:text-aether-gold transition-all duration-300">Home</a>
+            <a href="destinations.html" class="text-4xl font-serif text-white hover:text-aether-gold transition-all duration-300">Destinations</a>
+            <a href="experiences.html" class="text-4xl font-serif italic text-aether-gold">Experiences</a>
+            <a href="about.html" class="text-4xl font-serif text-white hover:text-aether-gold transition-all duration-300">About</a>
+            <a href="contact.html" class="text-sm uppercase tracking-[0.5em] text-white border border-white/40 px-16 py-5 mt-10 hover:bg-white hover:text-aether-dark transition-all duration-300">Contact</a>
+        </div>
+    </div>
+
+    <main>
+        <!-- Level 1: Submlime Hero -->
+        <section class="h-screen relative flex items-center justify-center overflow-hidden">
+            <div class="absolute inset-0 z-0 scale-110">
+                <img src="assets/img/hero.png" alt="Beyond Travel — Absolute Sensory Immersion" class="w-full h-full object-cover transition-all duration-[3000ms]" fetchpriority="high">
+                <div class="absolute inset-0 bg-aether-dark/60"></div>
+            </div>
+            <div class="relative z-10 text-center">
+                <span class="text-xs uppercase tracking-[0.5em] text-aether-gold mb-6 block reveal-text">The Sensory Collection</span>
+                <h1 class="text-5xl md:text-[12rem] font-serif italic leading-none reveal-text">Beyond <br>Travel.</h1>
+            </div>
+            <div class="absolute bottom-10 animate-bounce">
+                <span class="text-[10px] uppercase tracking-widest opacity-40">Immersion awaits</span>
+            </div>
+        </section>
+
+        <!-- Level 2: The Tasting Menu (Grid) -->
+        <section class="py-32 px-8 bg-aether-beige text-aether-dark">
+            <div class="max-w-7xl mx-auto">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-20">
+                    <article class="reveal-image">
+                        <span class="text-[10px] uppercase tracking-widest opacity-40 mb-4 block font-bold">Sense 01</span>
+                        <h2 class="text-4xl font-serif italic mb-6">The Sound of <br>Silence.</h2>
+                        <p class="opacity-70 leading-relaxed font-sans font-light mb-8">
+                            Acoustic sanctuaries curated to eliminate the noise of the modern world. In our Alpine retreats, the only sound is the echo of your own breath.
+                        </p>
+                        <div class="aspect-[4/5] overflow-hidden rounded-2xl shadow-xl card-3d">
+                            <img src="assets/img/dest-1.png" alt="Silence experience" class="w-full h-full object-cover transition-transform duration-700 hover:scale-110">
+                        </div>
+                    </article>
+
+                    <article class="reveal-image mt-20 md:mt-40">
+                        <span class="text-[10px] uppercase tracking-widest opacity-40 mb-4 block font-bold">Sense 02</span>
+                        <h2 class="text-4xl font-serif italic mb-6">The Ritual of <br>Spirit.</h2>
+                        <p class="opacity-70 leading-relaxed font-sans font-light mb-8">
+                            Private tea ceremonies and meditative sessions in 17th-century Zen gardens. Experience the architecture of mindfulness.
+                        </p>
+                        <div class="aspect-[4/5] overflow-hidden rounded-2xl shadow-xl card-3d">
+                            <img src="assets/img/dest-2.png" alt="Ritual experience" class="w-full h-full object-cover transition-transform duration-700 hover:scale-110">
+                        </div>
+                    </article>
+
+                    <article class="reveal-image">
+                        <span class="text-[10px] uppercase tracking-widest opacity-40 mb-4 block font-bold">Sense 03</span>
+                        <h2 class="text-4xl font-serif italic mb-6">The Taste of <br>Nature.</h2>
+                        <p class="opacity-70 leading-relaxed font-sans font-light mb-8">
+                            Hyper-local, Michelin-inspired dining under the stars of the Serengeti or the basalt cliffs of Iceland. 
+                        </p>
+                        <div class="aspect-[4/5] overflow-hidden rounded-2xl shadow-xl card-3d">
+                            <img src="assets/img/dest-4.png" alt="Taste experience" class="w-full h-full object-cover transition-transform duration-700 hover:scale-110">
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Level 3: Immersive Parallax Story -->
+        <section class="min-h-screen relative flex items-center overflow-hidden py-32">
+            <div class="absolute inset-0 z-0">
+                <img src="assets/img/dest-3.png" alt="Icelandic Immersion" class="w-full h-full object-cover fixed-parallax">
+                <div class="absolute inset-0 bg-aether-dark/80"></div>
+            </div>
+            <div class="max-w-7xl mx-auto px-8 relative z-10 grid md:grid-cols-2 gap-20 items-center">
+                <div class="reveal-text">
+                    <span class="text-xs uppercase tracking-[0.4em] text-aether-gold mb-6 block font-sans">The Frontier</span>
+                    <h2 class="text-6xl md:text-8xl font-serif italic leading-tight mb-8">Invisible <br>Luxury.</h2>
+                    <p class="text-xl opacity-70 leading-relaxed font-light font-sans max-w-lg mb-12">
+                        Luxury is no longer about visibility. It is about the experiences that leave no trace, the stories that belong only to you, and the serenity that stays in your soul.
+                    </p>
+                    <a href="contact.html" class="inline-block border border-aether-gold px-12 py-5 uppercase text-[10px] tracking-widest hover:bg-aether-gold hover:text-aether-dark transition-all magnetic">Consult a Curator</a>
+                </div>
+                <div class="hidden md:block">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="aspect-square bg-white/5 backdrop-blur-md rounded-2xl flex items-center justify-center p-8 card-3d">
+                            <p class="text-xs text-center uppercase tracking-widest opacity-50">Hand-Picked <br>Sanctuaries</p>
+                        </div>
+                        <div class="aspect-square bg-aether-gold/10 backdrop-blur-md rounded-2xl flex items-center justify-center p-8 mt-12 card-3d">
+                            <p class="text-xs text-center uppercase tracking-widest text-aether-gold">24/7 Bespoke <br>Concierge</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Level 4: The Archive -->
+        <section class="py-32 px-8 bg-aether-dark">
+            <div class="max-w-7xl mx-auto flex flex-col items-center">
+                <h3 class="text-4xl font-serif italic mb-12 text-mask">Ready to disappear?</h3>
+                <a href="destinations.html" class="group relative inline-block text-[15vw] leading-none font-serif italic hover:text-aether-gold transition-colors">
+                    The Collection
+                    <span class="absolute bottom-0 left-0 w-full h-[2px] bg-aether-gold scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-700"></span>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="py-20 px-8 bg-aether-dark border-t border-white/5">
+        <div class="max-w-7xl mx-auto text-center opacity-30 text-[10px] uppercase tracking-widest font-sans">
+            <p>&copy; 2026 Aetheris Collective. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

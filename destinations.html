@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Destinations | Aetheris</title>
+    <meta name="description" content="Discover the world through the lens of the Four Seasons. From the Winter Solstice in the Alps to the Summer Zenith in Santorini.">
+
+    <!-- OpenGraph -->
+    <meta property="og:title" content="Destinations | Aetheris">
+    <meta property="og:description" content="Explore the world's most hidden sanctuaries across the four seasons.">
+    <meta property="og:image" content="https://aetheris-luxury.com/assets/img/og-image.jpg">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22 fill=%22%23C5A059%22>A</text></svg>">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'aether-dark': '#080808',
+                        'aether-gold': '#C5A059',
+                        'aether-beige': '#FDFCFB',
+                    },
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.27/bundled/lenis.min.js" defer></script>
+</head>
+<body class="bg-aether-dark text-aether-beige selection:bg-aether-gold selection:text-white overflow-x-hidden">
+
+    <div class="custom-cursor hidden md:block"></div>
+
+    <nav id="navbar" class="fixed top-0 left-0 w-full z-50 px-8 py-6 flex justify-between items-center transition-all duration-500">
+        <a href="index.html" class="text-2xl font-serif italic tracking-wider text-aether-gold magnetic" aria-label="Aetheris Home">A.</a>
+        
+        <!-- Centered Nav Links -->
+        <div class="hidden md:flex absolute left-1/2 -translate-x-1/2 space-x-12 items-center">
+            <a href="destinations.html" class="nav-link text-[10px] uppercase tracking-[0.3em] hover:text-aether-gold transition-colors magnetic">Destinations</a>
+            <a href="experiences.html" class="nav-link text-[10px] uppercase tracking-[0.3em] hover:text-aether-gold transition-colors magnetic">Experiences</a>
+            <a href="about.html" class="nav-link text-[10px] uppercase tracking-[0.3em] hover:text-aether-gold transition-colors magnetic">About</a>
+            <a href="contact.html" class="nav-link text-[10px] uppercase tracking-[0.3em] hover:text-aether-gold transition-colors magnetic">Contact</a>
+        </div>
+
+        <button class="md:hidden flex flex-col space-y-1.5 focus:outline-none magnetic ml-auto" id="menu-toggle" aria-label="Open navigation menu">
+            <span class="w-8 h-0.5 bg-aether-gold"></span>
+            <span class="w-8 h-0.5 bg-aether-gold"></span>
+        </button>
+    </nav>
+
+    <div id="mobile-menu" class="fixed inset-0 z-[60] bg-[#080808] bg-opacity-100 flex flex-col items-center pt-16 opacity-0 pointer-events-none transition-all duration-500 overflow-y-auto">
+        <button id="close-menu" class="absolute top-10 right-10 text-aether-gold text-4xl font-light" aria-label="Close menu">&times;</button>
+        <div id="mobile-links" class="flex flex-col items-center space-y-6">
+            <a href="index.html" class="text-4xl font-serif text-white hover:text-aether-gold transition-all duration-300">Home</a>
+            <a href="destinations.html" class="text-4xl font-serif italic text-aether-gold">Destinations</a>
+            <a href="experiences.html" class="text-4xl font-serif text-white hover:text-aether-gold transition-all duration-300">Experiences</a>
+            <a href="about.html" class="text-4xl font-serif text-white hover:text-aether-gold transition-all duration-300">About</a>
+            <a href="contact.html" class="text-sm uppercase tracking-[0.5em] text-white border border-white/40 px-16 py-5 mt-10 hover:bg-white hover:text-aether-dark transition-all duration-300">Contact</a>
+        </div>
+    </div>
+
+    <main class="pt-32 pb-20 px-8">
+        <header class="max-w-7xl mx-auto mb-20">
+            <h1 class="text-6xl md:text-8xl font-serif italic mb-6">The Four <br>Seasons.</h1>
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-12">
+                <p class="max-w-2xl opacity-60 text-lg leading-relaxed font-sans font-light">
+                    Every season tells a different story of luxury. From the quiet white of winter to the golden blaze of summer, our portfolio is curated for the perfect moment in time.
+                </p>
+                <nav class="flex flex-wrap gap-6 text-[10px] uppercase tracking-widest font-bold" aria-label="Seasonal Filter">
+                    <button class="filter-btn active text-aether-gold magnetic" data-category="all" aria-label="All Seasons">All</button>
+                    <button class="filter-btn opacity-40 hover:opacity-100 magnetic" data-category="winter" aria-label="Winter Solstice">Winter</button>
+                    <button class="filter-btn opacity-40 hover:opacity-100 magnetic" data-category="spring" aria-label="Spring Awakening">Spring</button>
+                    <button class="filter-btn opacity-40 hover:opacity-100 magnetic" data-category="summer" aria-label="Summer Zenith">Summer</button>
+                    <button class="filter-btn opacity-40 hover:opacity-100 magnetic" data-category="autumn" aria-label="Autumn Equinox">Autumn</button>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Bento Grid Destinations (Vibrant Color) -->
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-10" id="bento-grid">
+            <!-- Summer Card -->
+            <article class="md:col-span-8 group relative overflow-hidden aspect-video md:aspect-auto md:h-[650px] cursor-pointer card-3d destination-card" data-category="summer">
+                <img src="assets/img/hero.png" alt="Amalfi Summer Zenith — Pure Italian Luxury" class="w-full h-full object-cover transition-all duration-1000 scale-105 group-hover:scale-100" fetchpriority="high">
+                <div class="absolute inset-0 bg-gradient-to-t from-aether-dark/90 via-transparent to-transparent opacity-40 group-hover:opacity-100 transition-opacity"></div>
+                <div class="absolute bottom-10 left-10">
+                    <span class="text-xs uppercase tracking-[0.3em] text-aether-gold mb-2 block">Summer Zenith — Italy</span>
+                    <h2 class="text-5xl font-serif italic">Amalfi Coast</h2>
+                    <p class="mt-4 opacity-0 group-hover:opacity-60 text-sm max-w-md transition-all duration-700 delay-100 font-sans font-light">
+                        Where the sun meets the sea in a perfect blue embrace. The ultimate summer sanctuary.
+                    </p>
+                </div>
+            </article>
+
+            <!-- Winter Card -->
+            <article class="md:col-span-4 group relative overflow-hidden h-[400px] md:h-[650px] cursor-pointer card-3d destination-card" data-category="winter">
+                <img src="assets/img/dest-1.png" alt="Swiss Alps Winter Solstice" class="w-full h-full object-cover transition-all duration-1000 scale-105 group-hover:scale-100" loading="lazy">
+                <div class="absolute inset-0 bg-gradient-to-t from-aether-dark/90 via-transparent to-transparent opacity-40 group-hover:opacity-100 transition-opacity"></div>
+                <div class="absolute bottom-10 left-10">
+                    <span class="text-xs uppercase tracking-[0.3em] text-aether-gold mb-2 block">Winter Solstice — Switzerland</span>
+                    <h2 class="text-4xl font-serif italic">St. Moritz</h2>
+                    <p class="mt-4 opacity-0 group-hover:opacity-60 text-sm transition-all duration-700 delay-100 font-sans font-light">
+                        The silence of the peaks, the warmth of the hearth.
+                    </p>
+                </div>
+            </article>
+
+            <!-- Spring Card -->
+            <article class="md:col-span-4 group relative overflow-hidden h-[450px] cursor-pointer card-3d destination-card" data-category="spring">
+                <img src="assets/img/dest-2.png" alt="Kyoto Spring Awakening" class="w-full h-full object-cover transition-all duration-1000 scale-105 group-hover:scale-100" loading="lazy">
+                <div class="absolute inset-0 bg-gradient-to-t from-aether-dark/90 via-transparent to-transparent opacity-40 group-hover:opacity-100 transition-opacity"></div>
+                <div class="absolute bottom-10 left-10">
+                    <span class="text-xs uppercase tracking-[0.3em] text-aether-gold mb-2 block">Spring Awakening — Japan</span>
+                    <h2 class="text-3xl font-serif italic">Kyoto</h2>
+                    <p class="mt-4 opacity-0 group-hover:opacity-60 text-xs transition-all duration-700 delay-100 font-sans font-light">
+                        Rituals of renewal in the heart of the garden.
+                    </p>
+                </div>
+            </article>
+
+            <!-- Autumn Card (Recycled but vibrant) -->
+            <article class="md:col-span-8 group relative overflow-hidden h-[450px] cursor-pointer card-3d destination-card" data-category="autumn">
+                <img src="assets/img/dest-3.png" alt="Patagonia Autumn Equinox" class="w-full h-full object-cover transition-all duration-1000 scale-105 group-hover:scale-100" loading="lazy">
+                <div class="absolute inset-0 bg-gradient-to-t from-aether-dark/90 via-transparent to-transparent opacity-40 group-hover:opacity-100 transition-opacity"></div>
+                <div class="absolute bottom-10 left-10">
+                    <span class="text-xs uppercase tracking-[0.3em] text-aether-gold mb-2 block">Autumn Equinox — Chile</span>
+                    <h2 class="text-4xl font-serif italic">Patagonia</h2>
+                    <p class="mt-4 opacity-0 group-hover:opacity-60 text-sm max-w-sm transition-all duration-700 delay-100 font-sans font-light">
+                        Windswept wonders and the fire of the southern fall.
+                    </p>
+                </div>
+            </article>
+
+            <!-- More Summer -->
+            <article class="md:col-span-6 group relative overflow-hidden h-[400px] cursor-pointer card-3d destination-card" data-category="summer">
+                <img src="assets/img/dest-5.png" alt="Santorini Summer escape" class="w-full h-full object-cover transition-all duration-1000 scale-105 group-hover:scale-100" loading="lazy">
+                <div class="absolute inset-0 bg-gradient-to-t from-aether-dark/90 via-transparent to-transparent opacity-40 group-hover:opacity-100 transition-opacity"></div>
+                <div class="absolute bottom-10 left-10">
+                    <span class="text-xs uppercase tracking-[0.3em] text-aether-gold mb-2 block">Summer Zenith — Greece</span>
+                    <h2 class="text-3xl font-serif italic">Santorini</h2>
+                </div>
+            </article>
+
+            <!-- More Winter -->
+            <article class="md:col-span-6 group relative overflow-hidden h-[400px] cursor-pointer card-3d destination-card" data-category="winter">
+                <img src="assets/img/dest-4.png" alt="Serengeti Winter safari" class="w-full h-full object-cover transition-all duration-1000 scale-105 group-hover:scale-100" loading="lazy">
+                <div class="absolute inset-0 bg-gradient-to-t from-aether-dark/90 via-transparent to-transparent opacity-40 group-hover:opacity-100 transition-opacity"></div>
+                <div class="absolute bottom-10 left-10">
+                    <span class="text-xs uppercase tracking-[0.3em] text-aether-gold mb-2 block">Winter Escape — Tanzania</span>
+                    <h2 class="text-3xl font-serif italic">Serengeti</h2>
+                </div>
+            </article>
+        </div>
+    </main>
+
+    <footer class="py-20 px-8 bg-aether-dark border-t border-white/5">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8 opacity-30 text-[10px] uppercase tracking-widest font-sans">
+            <p>&copy; 2026 Aetheris Collective. All rights reserved.</p>
+            <div class="flex space-x-12">
+                <a href="index.html" class="hover:text-aether-gold">Home</a>
+                <a href="experiences.html" class="hover:text-aether-gold">Experiences</a>
+                <a href="about.html" class="hover:text-aether-gold">About</a>
+                <a href="contact.html" class="hover:text-aether-gold">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+    <script>
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const cards = document.querySelectorAll('.destination-card');
+
+        filterBtns.forEach(btn => {
+            btn.onclick = () => {
+                filterBtns.forEach(b => {
+                    b.classList.remove('active', 'text-aether-gold');
+                    b.classList.add('opacity-40');
+                });
+                
+                btn.classList.add('active', 'text-aether-gold');
+                btn.classList.remove('opacity-40');
+
+                const category = btn.dataset.category;
+                const visibleCards = Array.from(cards).filter(c => category === 'all' || c.dataset.category === category);
+
+                gsap.to(cards, {
+                    opacity: 0,
+                    y: 20,
+                    duration: 0.3,
+                    onComplete: () => {
+                        cards.forEach(card => {
+                            card.style.display = (category === 'all' || card.dataset.category === category) ? 'block' : 'none';
+                        });
+                        
+                        gsap.to(visibleCards, {
+                            opacity: 1,
+                            y: 0,
+                            duration: 0.8,
+                            stagger: 0.1,
+                            ease: 'power4.out'
+                        });
+                    }
+                });
+            };
+        });
+    </script>
+</body>
+</html>

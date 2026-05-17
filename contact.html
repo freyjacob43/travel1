@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Aetheris</title>
+    <meta name="description" content="Reach out to the Aetheris concierge. Schedule a private consultation for your next bespoke journey.">
+
+    <!-- OpenGraph -->
+    <meta property="og:title" content="Contact Us | Aetheris">
+    <meta property="og:description" content="Begin your journey with a private consultation with our curators.">
+    <meta property="og:image" content="https://aetheris-luxury.com/assets/img/og-image.jpg">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22 fill=%22%23C5A059%22>A</text></svg>">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'aether-dark': '#080808',
+                        'aether-gold': '#C5A059',
+                        'aether-beige': '#FDFCFB',
+                    },
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.27/bundled/lenis.min.js" defer></script>
+</head>
+<body class="bg-aether-dark text-aether-beige selection:bg-aether-gold selection:text-white">
+
+    <div class="custom-cursor hidden md:block"></div>
+
+    <nav id="navbar" class="fixed top-0 left-0 w-full z-50 px-8 py-6 flex justify-between items-center transition-all duration-500">
+        <a href="index.html" class="text-2xl font-serif italic tracking-wider text-aether-gold magnetic" aria-label="Aetheris Home">A.</a>
+        
+        <!-- Centered Nav Links -->
+        <div class="hidden md:flex absolute left-1/2 -translate-x-1/2 space-x-12 items-center">
+            <a href="destinations.html" class="nav-link text-[10px] uppercase tracking-[0.3em] hover:text-aether-gold transition-colors magnetic">Destinations</a>
+            <a href="experiences.html" class="nav-link text-[10px] uppercase tracking-[0.3em] hover:text-aether-gold transition-colors magnetic">Experiences</a>
+            <a href="about.html" class="nav-link text-[10px] uppercase tracking-[0.3em] hover:text-aether-gold transition-colors magnetic">About</a>
+            <a href="contact.html" class="nav-link text-[10px] uppercase tracking-[0.3em] hover:text-aether-gold transition-colors magnetic">Contact</a>
+        </div>
+
+        <button class="md:hidden flex flex-col space-y-1.5 focus:outline-none magnetic ml-auto" id="menu-toggle" aria-label="Open navigation menu">
+            <span class="w-8 h-0.5 bg-aether-gold"></span>
+            <span class="w-8 h-0.5 bg-aether-gold"></span>
+        </button>
+    </nav>
+
+    <div id="mobile-menu" class="fixed inset-0 z-[60] bg-[#080808] bg-opacity-100 flex flex-col items-center pt-16 opacity-0 pointer-events-none transition-all duration-500 overflow-y-auto">
+        <button id="close-menu" class="absolute top-10 right-10 text-aether-gold text-4xl font-light" aria-label="Close menu">&times;</button>
+        <div id="mobile-links" class="flex flex-col items-center space-y-6">
+            <a href="index.html" class="text-4xl font-serif text-white hover:text-aether-gold transition-all duration-300">Home</a>
+            <a href="destinations.html" class="text-4xl font-serif text-white hover:text-aether-gold transition-all duration-300">Destinations</a>
+            <a href="experiences.html" class="text-4xl font-serif text-white hover:text-aether-gold transition-all duration-300">Experiences</a>
+            <a href="about.html" class="text-4xl font-serif text-white hover:text-aether-gold transition-all duration-300">About</a>
+            <a href="contact.html" class="text-4xl font-serif italic text-aether-gold">Contact</a>
+        </div>
+    </div>
+
+    <main class="min-h-screen flex items-center justify-center pt-32 pb-20 px-8">
+        <div class="max-w-4xl w-full grid md:grid-cols-2 gap-20">
+            <header>
+                <h1 class="text-6xl font-serif italic mb-8">Begin the <br>Journey.</h1>
+                <p class="opacity-60 mb-12">
+                    Our curators are ready to craft your next masterpiece. Reach out to schedule a private consultation.
+                </p>
+                <div class="space-y-6">
+                    <div>
+                        <h2 class="text-xs uppercase tracking-widest text-aether-gold mb-2">Email</h2>
+                        <p class="text-xl">concierge@aetheris.com</p>
+                    </div>
+                    <div>
+                        <h2 class="text-xs uppercase tracking-widest text-aether-gold mb-2">Office</h2>
+                        <p class="text-xl">Mayfair, London</p>
+                    </div>
+                </div>
+            </header>
+
+            <form class="glass p-10 space-y-8" aria-label="Contact form">
+                <div class="space-y-2">
+                    <label class="text-[10px] uppercase tracking-widest opacity-50" for="full-name">Full Name</label>
+                    <input type="text" id="full-name" required class="w-full bg-transparent border-b border-white/20 py-2 focus:border-aether-gold outline-none transition-colors" aria-required="true">
+                </div>
+                <div class="space-y-2">
+                    <label class="text-[10px] uppercase tracking-widest opacity-50" for="email">Email Address</label>
+                    <input type="email" id="email" required class="w-full bg-transparent border-b border-white/20 py-2 focus:border-aether-gold outline-none transition-colors" aria-required="true">
+                </div>
+                <div class="space-y-2">
+                    <label class="text-[10px] uppercase tracking-widest opacity-50" for="region">Preferred Region</label>
+                    <select id="region" class="w-full bg-transparent border-b border-white/20 py-2 focus:border-aether-gold outline-none transition-colors">
+                        <option class="bg-aether-dark" value="europe">Europe</option>
+                        <option class="bg-aether-dark" value="asia">Asia</option>
+                        <option class="bg-aether-dark" value="arctic">Arctic</option>
+                        <option class="bg-aether-dark" value="africa">Africa</option>
+                    </select>
+                </div>
+                <div class="space-y-2">
+                    <label class="text-[10px] uppercase tracking-widest opacity-50" for="message">Message</label>
+                    <textarea id="message" rows="4" class="w-full bg-transparent border-b border-white/20 py-2 focus:border-aether-gold outline-none transition-colors" placeholder="How can we help you escape?"></textarea>
+                </div>
+                <button type="submit" class="w-full bg-aether-gold text-aether-dark py-4 uppercase text-xs font-bold tracking-widest hover:bg-white transition-all magnetic" aria-label="Send message">Send Message</button>
+            </form>
+        </div>
+    </main>
+
+    <footer class="py-20 px-8 bg-aether-dark border-t border-white/5">
+        <div class="max-w-7xl mx-auto text-center opacity-30 text-[10px] uppercase tracking-widest">
+            <p>&copy; 2026 Aetheris Collective. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

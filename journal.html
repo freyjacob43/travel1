@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Journal | Aetheris</title>
+    <meta name="description" content="Editorial thoughts on silence, luxury, and the nomadic lifestyle. Read more in the Aetheris Journal.">
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'aether-dark': '#080808',
+                        'aether-gold': '#C5A059',
+                        'aether-beige': '#FDFCFB',
+                    },
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.27/bundled/lenis.min.js"></script>
+</head>
+<body class="bg-aether-dark text-aether-beige selection:bg-aether-gold selection:text-white">
+
+    <div class="custom-cursor hidden md:block"></div>
+
+    <nav id="navbar" class="fixed top-0 left-0 w-full z-50 px-8 py-6 flex justify-between items-center bg-aether-dark/80 backdrop-blur-md border-b border-white/5">
+        <a href="index.html" class="text-2xl font-serif italic tracking-wider text-aether-gold magnetic" aria-label="Aetheris Home">A.</a>
+        <div class="hidden md:flex space-x-12 items-center">
+            <a href="destinations.html" class="nav-link text-sm uppercase tracking-widest hover:text-aether-gold transition-colors magnetic">Destinations</a>
+            <a href="experiences.html" class="nav-link text-sm uppercase tracking-widest hover:text-aether-gold transition-colors magnetic">Experiences</a>
+            <a href="about.html" class="nav-link text-sm uppercase tracking-widest hover:text-aether-gold transition-colors magnetic">About</a>
+            
+        </div>
+    </nav>
+
+    <main class="pt-32 pb-20 px-8">
+        <div class="max-w-4xl mx-auto">
+            <header class="text-center mb-24">
+                <span class="text-xs uppercase tracking-[0.4em] text-aether-gold mb-6 block">The Journal</span>
+                <h1 class="text-6xl md:text-8xl font-serif italic">Nomadic <br>Thoughts.</h1>
+            </header>
+
+            <div class="space-y-32">
+                <!-- Post 1 -->
+                <article class="group cursor-pointer">
+                    <div class="overflow-hidden aspect-video mb-8 card-3d">
+                        <img src="assets/img/dest-3.png" alt="Icelandic sunset over volcanic rock showing the beauty of Nordic silence" class="w-full h-full object-cover  group-hover:-0 group-hover:scale-105 transition-all duration-1000" loading="lazy">
+                    </div>
+                    <div class="space-y-4">
+                        <span class="text-[10px] uppercase tracking-widest opacity-50">March 24, 2026 — Photography</span>
+                        <h2 class="text-4xl font-serif italic group-hover:text-aether-gold transition-colors">Finding Silence in the Arctic.</h2>
+                        <p class="opacity-60 leading-relaxed max-w-2xl">
+                            A deep dive into the volcanic landscapes of Iceland and why the silence of the North is the ultimate luxury for the modern mind.
+                        </p>
+                        <a href="#" class="inline-block text-xs uppercase tracking-widest border-b border-aether-gold pb-1 mt-4 magnetic" aria-label="Read Finding Silence in the Arctic">Read Article</a>
+                    </div>
+                </article>
+
+                <!-- Post 2 -->
+                <article class="group cursor-pointer">
+                    <div class="overflow-hidden aspect-video mb-8 card-3d">
+                        <img src="assets/img/dest-2.png" alt="Zen garden patterns in sand within a Kyoto temple" class="w-full h-full object-cover  group-hover:-0 group-hover:scale-105 transition-all duration-1000" loading="lazy">
+                    </div>
+                    <div class="space-y-4">
+                        <span class="text-[10px] uppercase tracking-widest opacity-50">February 12, 2026 — Culture</span>
+                        <h2 class="text-4xl font-serif italic group-hover:text-aether-gold transition-colors">The Architecture of Tea.</h2>
+                        <p class="opacity-60 leading-relaxed max-w-2xl">
+                            Exploring the minimalist design principles of Kyoto's most exclusive Ryokans and their influence on contemporary space.
+                        </p>
+                        <a href="#" class="inline-block text-xs uppercase tracking-widest border-b border-aether-gold pb-1 mt-4 magnetic" aria-label="Read The Architecture of Tea">Read Article</a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <footer class="py-20 px-8 bg-aether-dark border-t border-white/5">
+        <div class="max-w-7xl mx-auto text-center opacity-30 text-[10px] uppercase tracking-widest">
+            <p>&copy; 2026 Aetheris Collective. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+</body>
+</html>
